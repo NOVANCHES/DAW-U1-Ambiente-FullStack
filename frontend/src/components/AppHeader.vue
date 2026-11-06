@@ -1,11 +1,52 @@
+<script setup>
+import { RouterLink, useRouter } from 'vue-router'
+import { useAuth } from '../services/auth'
+
+const router = useRouter()
+const { user, authenticated, logout } = useAuth()
+
+async function cerrarSesion() {
+  await logout()
+  router.push('/login')
+}
+</script>
+
 <template>
-  <header class="header">
-    <div class="container">
-      <h1>Servicios Web</h1>
-      <nav aria-label="Navegación principal">
-        <RouterLink to="/">Inicio</RouterLink>
-        <RouterLink to="/servicios">Servicios</RouterLink>
-      </nav>
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-badge">DAW</div>
+      <div>
+        <strong>Plataforma Web</strong>
+        <small>Arquitectura Full Stack</small>
+      </div>
+    </div>
+
+    <nav v-if="authenticated" class="nav-links">
+      <RouterLink to="/dashboard">Dashboard</RouterLink>
+      <RouterLink
+        v-if="user?.rol === 'ADMIN_SISTEMA'"
+        to="/usuarios"
+      >
+        Usuarios
+      </RouterLink>
+      <RouterLink
+        v-if="user?.rol === 'ADMIN_SISTEMA' || user?.rol === 'ADMIN_SERVICIOS'"
+        to="/servicios/admin"
+      >
+        Administrar servicios
+      </RouterLink>
+      <RouterLink to="/servicios">
+        Servicios
+      </RouterLink>
+    </nav>
+
+    <div v-if="authenticated" class="header-user">
+      <span class="user-greeting">
+        {{ user?.nombre }} <small>({{ user?.rol }})</small>
+      </span>
+      <button class="btn-logout" type="button" @click="cerrarSesion">
+        Cerrar sesión
+      </button>
     </div>
   </header>
 </template>
