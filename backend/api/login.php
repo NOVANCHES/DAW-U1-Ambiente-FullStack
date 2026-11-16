@@ -29,8 +29,8 @@ if ($usuario === '' || $contrasena === '') {
 
 try {
     $pdo = getPDO();
-    $stmt = $pdo->prepare('SELECT id, usuario, nombre, email, password_hash, rol, activo FROM usuarios WHERE usuario = :usuario LIMIT 1');
-    $stmt->execute([':usuario' => $usuario]);
+    $stmt = $pdo->prepare('SELECT id, usuario, nombre, email, password_hash, rol, activo FROM usuarios WHERE usuario = :usuario OR email = :email LIMIT 1');
+    $stmt->execute([':usuario' => $usuario, ':email' => $usuario]);
     $user = $stmt->fetch();
 
     if (!$user || !password_verify($contrasena, $user['password_hash'])) {
@@ -60,7 +60,7 @@ try {
         'ok' => true,
         'user' => $_SESSION['user']
     ]);
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     jsonResponse(500, [
         'ok' => false,
         'message' => 'Error interno de autenticación'
