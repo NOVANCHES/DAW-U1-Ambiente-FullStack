@@ -169,7 +169,13 @@ function exportPDF() {
               :key="column.key"
             >
               <slot
-                v-if="column.key === 'actions'"
+                v-if="$slots[`cell-${column.key}`]"
+                :name="`cell-${column.key}`"
+                :row="row"
+                :value="row[column.key]"
+              />
+              <slot
+                v-else-if="column.key === 'actions'"
                 name="actions"
                 :row="row"
               />

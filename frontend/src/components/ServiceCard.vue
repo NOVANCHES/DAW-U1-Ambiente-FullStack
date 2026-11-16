@@ -1,10 +1,16 @@
 <script setup>
-defineProps({
+const props = defineProps({
   servicio: {
     type: Object,
     required: true
+  },
+  canRequest: {
+    type: Boolean,
+    default: false
   }
 })
+
+const emit = defineEmits(['request'])
 </script>
 
 <template>
@@ -20,7 +26,21 @@ defineProps({
       <p class="service-price">
         ${{ Number(servicio.precio).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }}
       </p>
-      <button class="btn btn-primary btn-block" type="button" :aria-label="`Consultar ${servicio.nombre}`">
+      <button
+        v-if="canRequest"
+        type="button"
+        class="btn btn-primary btn-block"
+        :aria-label="`Solicitar ${servicio.nombre}`"
+        @click="emit('request', servicio)"
+      >
+        Solicitar servicio
+      </button>
+      <button
+        v-else
+        class="btn btn-outline btn-block"
+        type="button"
+        :aria-label="`Consultar ${servicio.nombre}`"
+      >
         Consultar
       </button>
     </div>

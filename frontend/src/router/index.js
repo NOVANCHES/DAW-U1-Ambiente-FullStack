@@ -50,6 +50,24 @@ const routes = [
       requiresAuth: true,
       roles: ['ADMIN_SISTEMA', 'ADMIN_SERVICIOS']
     }
+  },
+  {
+    path: '/mis-solicitudes',
+    name: 'mis-solicitudes',
+    component: () => import('../views/solicitudes/MyRequestsView.vue'),
+    meta: {
+      requiresAuth: true,
+      roles: ['CLIENTE']
+    }
+  },
+  {
+    path: '/solicitudes',
+    name: 'solicitudes',
+    component: () => import('../views/solicitudes/RequestsAdminView.vue'),
+    meta: {
+      requiresAuth: true,
+      roles: ['ADMIN_SISTEMA', 'ADMIN_SERVICIOS']
+    }
   }
 ]
 

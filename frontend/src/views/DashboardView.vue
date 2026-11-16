@@ -34,6 +34,26 @@ const { user } = useAuth()
         <RouterLink to="/servicios/admin" class="card-link">Ir a Administración de Servicios →</RouterLink>
       </div>
 
+      <div
+        v-if="user?.rol === 'ADMIN_SISTEMA' || user?.rol === 'ADMIN_SERVICIOS'"
+        class="dashboard-card card-purple"
+      >
+        <div class="card-icon">📑</div>
+        <h3>Control de Solicitudes</h3>
+        <p>Autoriza, programa, atiende y concluye requerimientos de clientes.</p>
+        <RouterLink to="/solicitudes" class="card-link">Ir a Solicitudes →</RouterLink>
+      </div>
+
+      <div
+        v-if="user?.rol === 'CLIENTE'"
+        class="dashboard-card card-purple"
+      >
+        <div class="card-icon">📂</div>
+        <h3>Mis Solicitudes</h3>
+        <p>Revisa el estado de tus citas, fechas programadas e historial.</p>
+        <RouterLink to="/mis-solicitudes" class="card-link">Ver Mis Solicitudes →</RouterLink>
+      </div>
+
       <div class="dashboard-card card-green">
         <div class="card-icon">📋</div>
         <h3>Catálogo de Servicios</h3>
