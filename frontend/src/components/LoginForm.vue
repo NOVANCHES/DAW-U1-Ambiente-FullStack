@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 
 defineProps({
   loading: {
@@ -38,7 +39,6 @@ function enviarFormulario() {
 <template>
   <form class="login-card" @submit.prevent="enviarFormulario">
     <div class="form-header">
-      <div class="login-icon">🔐</div>
       <h2>Iniciar Sesión</h2>
       <p>Accede con tus credenciales asignadas</p>
     </div>
@@ -72,5 +72,12 @@ function enviarFormulario() {
     <button class="btn btn-primary btn-block" type="submit" :disabled="loading">
       {{ loading ? 'Iniciando...' : 'Entrar' }}
     </button>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+      <span style="color: var(--muted, #64748b);">¿No tienes una cuenta? </span>
+      <RouterLink to="/register" style="color: var(--primary, #2563eb); font-weight: 600; text-decoration: none;">
+        Regístrate aquí
+      </RouterLink>
+    </div>
   </form>
 </template>

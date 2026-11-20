@@ -110,7 +110,7 @@ onMounted(() => {
       </div>
       <div>
         <RouterLink to="/servicios" class="btn btn-primary">
-          ➕ Nueva Solicitud
+          Nueva Solicitud
         </RouterLink>
       </div>
     </header>
@@ -143,7 +143,7 @@ onMounted(() => {
               class="btn btn-sm btn-outline"
               @click="verHistorial(row)"
             >
-              📜 Historial
+              Historial
             </button>
             <button
               v-if="['SOLICITADA', 'AUTORIZADA'].includes(row.estado)"
@@ -151,7 +151,7 @@ onMounted(() => {
               class="btn btn-sm btn-danger"
               @click="abrirCancelar(row)"
             >
-              ✕ Cancelar
+              Cancelar
             </button>
           </div>
         </template>
@@ -163,7 +163,7 @@ onMounted(() => {
       <div class="modal-card">
         <header class="modal-header">
           <h2>Historial de la Solicitud #{{ solicitudSeleccionada?.id }}</h2>
-          <button type="button" class="btn-close" @click="modalHistorial = false">✕</button>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modalHistorial = false">&times;</button>
         </header>
 
         <p v-if="cargandoHistorial">Cargando línea de tiempo...</p>
@@ -200,7 +200,7 @@ onMounted(() => {
       <div class="modal-card">
         <header class="modal-header">
           <h2>Cancelar Solicitud #{{ solicitudSeleccionada?.id }}</h2>
-          <button type="button" class="btn-close" @click="modalCancelar = false">✕</button>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modalCancelar = false">&times;</button>
         </header>
 
         <div v-if="errorCancelar" class="form-message error" role="alert">

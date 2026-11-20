@@ -133,7 +133,7 @@ onMounted(() => {
       </div>
       <div>
         <button type="button" class="btn btn-outline" @click="cargarSolicitudes">
-          🔄 Actualizar
+          Actualizar
         </button>
       </div>
     </header>
@@ -168,14 +168,14 @@ onMounted(() => {
                 class="btn btn-sm btn-success"
                 @click="abrirAccion('AUTHORIZE', row)"
               >
-                ✓ Autorizar
+                Autorizar
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-danger"
                 @click="abrirAccion('REJECT', row)"
               >
-                ✕ Rechazar
+                Rechazar
               </button>
             </template>
 
@@ -185,14 +185,14 @@ onMounted(() => {
                 class="btn btn-sm btn-primary"
                 @click="abrirAccion('SCHEDULE', row)"
               >
-                📅 Programar
+                Programar
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-danger"
                 @click="abrirAccion('CANCEL', row)"
               >
-                ✕ Cancelar
+                Cancelar
               </button>
             </template>
 
@@ -202,14 +202,14 @@ onMounted(() => {
                 class="btn btn-sm btn-info"
                 @click="abrirAccion('START', row)"
               >
-                ▶ Iniciar
+                Iniciar Atención
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-danger"
                 @click="abrirAccion('CANCEL', row)"
               >
-                ✕ Cancelar
+                Cancelar
               </button>
             </template>
 
@@ -219,7 +219,7 @@ onMounted(() => {
                 class="btn btn-sm btn-success"
                 @click="abrirAccion('COMPLETE', row)"
               >
-                ✔ Completar
+                Completar Servicio
               </button>
             </template>
 
@@ -229,7 +229,7 @@ onMounted(() => {
               class="btn btn-sm btn-outline"
               @click="verHistorial(row)"
             >
-              📜 Historial
+              Historial
             </button>
           </div>
         </template>
@@ -250,7 +250,7 @@ onMounted(() => {
       <div class="modal-card">
         <header class="modal-header">
           <h2>Trazabilidad de la Solicitud #{{ solicitudSeleccionada?.id }}</h2>
-          <button type="button" class="btn-close" @click="modalHistorial = false">✕</button>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modalHistorial = false">&times;</button>
         </header>
 
         <p v-if="cargandoHistorial">Cargando línea de tiempo...</p>

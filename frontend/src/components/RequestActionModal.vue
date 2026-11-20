@@ -69,7 +69,7 @@ function submitAction() {
     <div class="modal-card">
       <header class="modal-header">
         <h2>{{ currentConfig.title }}</h2>
-        <button type="button" class="btn-close" @click="emit('cancel')">✕</button>
+        <button type="button" class="btn-close" aria-label="Cerrar" @click="emit('cancel')">&times;</button>
       </header>
 
       <div v-if="error" class="form-message error" role="alert">

@@ -18,6 +18,14 @@ const routes = [
     }
   },
   {
+    path: '/register',
+    name: 'register',
+    component: () => import('../views/RegisterView.vue'),
+    meta: {
+      hideHeader: true
+    }
+  },
+  {
     path: '/dashboard',
     name: 'dashboard',
     component: DashboardView,
@@ -90,7 +98,7 @@ router.beforeEach(async (to, from, next) => {
     })
   }
 
-  if (to.name === 'login' && authenticated.value) {
+  if ((to.name === 'login' || to.name === 'register') && authenticated.value) {
     return next({ name: 'dashboard' })
   }
 

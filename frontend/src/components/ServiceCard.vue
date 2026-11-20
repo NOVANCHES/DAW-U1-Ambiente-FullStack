@@ -19,7 +19,7 @@ const emit = defineEmits(['request'])
       <h3>{{ servicio.nombre }}</h3>
       <p>{{ servicio.descripcion }}</p>
       <small v-if="servicio.duracion_minutos" style="color: var(--muted); display: block; margin-top: 0.5rem;">
-        ⏱️ Duración: {{ servicio.duracion_minutos }} min
+        Duración: {{ servicio.duracion_minutos }} min
       </small>
     </div>
     <div>

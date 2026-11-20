@@ -34,6 +34,25 @@ async function login(credentials) {
   return data
 }
 
+async function register(userData) {
+  const response = await fetch('/api/register.php', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    },
+    body: JSON.stringify(userData)
+  })
+  const data = await parseJson(response)
+  if (!response.ok || !data.ok) {
+    throw new Error(data.message || 'No fue posible registrar la cuenta.')
+  }
+  user.value = data.user
+  initialized.value = true
+  return data
+}
+
 async function checkSession() {
   try {
     const response = await fetch('/api/session.php', {
@@ -76,6 +95,7 @@ export function useAuth() {
     initialized: readonly(initialized),
     authenticated,
     login,
+    register,
     checkSession,
     logout
   }

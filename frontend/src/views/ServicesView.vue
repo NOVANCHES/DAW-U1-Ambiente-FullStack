@@ -78,7 +78,7 @@ onMounted(async () => {
       </div>
       <div v-if="user?.rol === 'CLIENTE'">
         <RouterLink to="/mis-solicitudes" class="btn btn-outline">
-          📋 Ver Mis Solicitudes
+          Ver Mis Solicitudes
         </RouterLink>
       </div>
     </header>
@@ -124,7 +124,7 @@ onMounted(async () => {
       <div class="modal-card">
         <header class="modal-header">
           <h2>Solicitar Servicio</h2>
-          <button type="button" class="btn-close" @click="modalSolicitud = false">✕</button>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modalSolicitud = false">&times;</button>
         </header>
 
         <div v-if="errorModal" class="form-message error" role="alert">
