@@ -112,7 +112,7 @@ async function verHistorial(row) {
   try {
     historialActual.value = await obtenerHistorial(row.id)
   } catch (e) {
-    error.value = e.message || 'Error al cargar el historial')
+    error.value = e.message || 'Error al cargar el historial'
   } finally {
     cargandoHistorial.value = false
   }
