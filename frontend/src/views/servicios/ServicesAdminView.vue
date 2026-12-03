@@ -12,6 +12,7 @@ const servicios = ref([])
 const modal = ref(false)
 const editando = ref(null)
 const error = ref('')
+const errorBanner = ref('')
 const form = reactive({
   nombre: '',
   descripcion: '',
@@ -56,10 +57,11 @@ const columns = [
 ]
 
 async function cargar() {
+  errorBanner.value = ''
   try {
     servicios.value = await listarServicios()
   } catch (e) {
-    error.value = e.message
+    errorBanner.value = e.message || 'Error al cargar los servicios'
   }
 }
 
@@ -111,12 +113,13 @@ async function guardar() {
 }
 
 async function cambiarEstado(servicio) {
+  errorBanner.value = ''
   try {
     const nuevoEstado = Number(servicio.activo) === 1 ? 0 : 1
     await cambiarEstadoServicio(servicio.id, nuevoEstado)
     await cargar()
   } catch (e) {
-    alert(e.message)
+    errorBanner.value = e.message || 'No se pudo cambiar el estado del servicio'
   }
 }
 
@@ -135,6 +138,10 @@ onMounted(cargar)
         + Nuevo servicio
       </button>
     </header>
+
+    <div v-if="errorBanner" class="form-message error" role="alert">
+      {{ errorBanner }}
+    </div>
 
     <DataGrid
       :rows="servicios"

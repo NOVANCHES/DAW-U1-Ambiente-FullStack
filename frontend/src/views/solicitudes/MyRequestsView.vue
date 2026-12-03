@@ -14,6 +14,7 @@ const modalHistorial = ref(false)
 const historialActual = ref([])
 const solicitudSeleccionada = ref(null)
 const cargandoHistorial = ref(false)
+const errorHistorial = ref('')
 
 // Modal de Cancelación
 const modalCancelar = ref(false)
@@ -59,11 +60,12 @@ async function verHistorial(row) {
   solicitudSeleccionada.value = row
   modalHistorial.value = true
   cargandoHistorial.value = true
+  errorHistorial.value = ''
   historialActual.value = []
   try {
     historialActual.value = await obtenerHistorial(row.id)
   } catch (e) {
-    alert(e.message || 'Error al cargar el historial')
+    errorHistorial.value = e.message || 'Error al cargar el historial'
   } finally {
     cargandoHistorial.value = false
   }
@@ -167,6 +169,9 @@ onMounted(() => {
         </header>
 
         <p v-if="cargandoHistorial">Cargando línea de tiempo...</p>
+        <div v-else-if="errorHistorial" class="form-message error" role="alert">
+          {{ errorHistorial }}
+        </div>
         <div v-else-if="historialActual.length === 0" class="empty-state">
           No hay registros de historial para esta solicitud.
         </div>
