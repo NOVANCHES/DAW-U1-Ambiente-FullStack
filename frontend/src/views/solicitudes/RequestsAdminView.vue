@@ -124,7 +124,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="admin-solicitudes-view">
+  <section class="admin-page admin-solicitudes-view">
     <header class="page-header">
       <div>
         <span class="page-tag">Administración</span>

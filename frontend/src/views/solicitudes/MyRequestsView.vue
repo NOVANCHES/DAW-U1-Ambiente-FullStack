@@ -101,7 +101,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="mis-solicitudes-view">
+  <section class="admin-page mis-solicitudes-view">
     <header class="page-header">
       <div>
         <span class="page-tag">Mi Portal</span>
