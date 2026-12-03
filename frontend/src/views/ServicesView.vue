@@ -15,6 +15,7 @@ const error = ref('')
 const mensajeExito = ref('')
 
 const modalSolicitud = ref(false)
+const modalDetalle = ref(false)
 const servicioSeleccionado = ref(null)
 const observaciones = ref('')
 const enviando = ref(false)
@@ -22,11 +23,13 @@ const errorModal = ref('')
 
 const serviciosFiltrados = computed(() => {
   const texto = busqueda.value.toLowerCase()
-  return servicios.value.filter(servicio =>
-    servicio.nombre.toLowerCase().includes(texto) ||
-    servicio.descripcion?.toLowerCase().includes(texto) ||
-    servicio.categoria?.toLowerCase().includes(texto)
-  )
+  return servicios.value
+    .filter(servicio => servicio.activo === undefined || Number(servicio.activo) === 1)
+    .filter(servicio =>
+      servicio.nombre.toLowerCase().includes(texto) ||
+      servicio.descripcion?.toLowerCase().includes(texto) ||
+      servicio.categoria?.toLowerCase().includes(texto)
+    )
 })
 
 function abrirSolicitud(servicio) {
@@ -34,6 +37,11 @@ function abrirSolicitud(servicio) {
   observaciones.value = ''
   errorModal.value = ''
   modalSolicitud.value = true
+}
+
+function abrirDetalle(servicio) {
+  servicioSeleccionado.value = servicio
+  modalDetalle.value = true
 }
 
 async function confirmarSolicitud() {
@@ -59,7 +67,7 @@ async function confirmarSolicitud() {
 
 onMounted(async () => {
   try {
-    servicios.value = await listarServicios()
+    servicios.value = await listarServicios({ activo: 1 })
   } catch (e) {
     error.value = e.message
   } finally {
@@ -113,6 +121,7 @@ onMounted(async () => {
         :servicio="servicio"
         :can-request="user?.rol === 'CLIENTE'"
         @request="abrirSolicitud"
+        @consult="abrirDetalle"
       />
       <p v-if="serviciosFiltrados.length === 0" class="empty-state full-width">
         No se encontraron servicios disponibles.
@@ -156,6 +165,41 @@ onMounted(async () => {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- Modal de detalle de servicio (para consulta administrativa) -->
+    <div v-if="modalDetalle" class="modal-backdrop" @click.self="modalDetalle = false">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h2>{{ servicioSeleccionado?.nombre }}</h2>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modalDetalle = false">&times;</button>
+        </header>
+
+        <div v-if="servicioSeleccionado" class="solicitud-resumen">
+          <p><strong>Descripción:</strong> {{ servicioSeleccionado.descripcion }}</p>
+          <p v-if="servicioSeleccionado.duracion_minutos">
+            <strong>Duración estimada:</strong> {{ servicioSeleccionado.duracion_minutos }} minutos
+          </p>
+          <p>
+            <strong>Precio:</strong>
+            ${{ Number(servicioSeleccionado.precio).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN
+          </p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" @click="modalDetalle = false">
+            Cerrar
+          </button>
+          <RouterLink
+            v-if="user?.rol === 'ADMIN_SISTEMA' || user?.rol === 'ADMIN_SERVICIOS'"
+            to="/servicios/admin"
+            class="btn btn-primary"
+            @click="modalDetalle = false"
+          >
+            Administrar servicios
+          </RouterLink>
+        </div>
       </div>
     </div>
   </section>
