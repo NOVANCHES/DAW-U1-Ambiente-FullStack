@@ -331,7 +331,7 @@ body {
   margin-top: 1rem;
 }
 
-/* ETAPA 27. ESTILOS DEL DATAGRID */
+/* DataGrid y vistas administrativas */
 .admin-page {
   display: grid;
   gap: 1.5rem;
@@ -514,7 +514,7 @@ body {
   background: #fde68a;
 }
 
-/* ETAPA 28. ESTILOS DEL FORMULARIO / MODAL */
+/* Modales y formularios */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -612,9 +612,7 @@ body {
   }
 }
 
-/* ============================================================
-   PRÁCTICA 5: ESTILOS PARA ESTADOS DE FLUJO Y LÍNEA DE TIEMPO
-   ============================================================ */
+/* Estados de solicitud y timeline */
 
 .status-badge {
   display: inline-block;

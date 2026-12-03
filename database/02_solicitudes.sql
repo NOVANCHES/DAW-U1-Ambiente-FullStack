@@ -1,6 +1,4 @@
--- ===================================================
--- Práctica 5: Flujo Transaccional de Solicitudes
--- ===================================================
+-- Tablas para el flujo de solicitudes e historial de estados
 
 CREATE TABLE IF NOT EXISTS solicitudes_servicio (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

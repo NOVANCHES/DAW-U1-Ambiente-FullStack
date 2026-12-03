@@ -6,62 +6,25 @@ require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/request.php';
 require_once __DIR__ . '/../../helpers/auth.php';
 
-/*
-|--------------------------------------------------------------------------
-| 1. Verificar permisos
-|--------------------------------------------------------------------------
-| Solo el Administrador del Sistema puede modificar usuarios.
-*/
-$currentUser = requireRole([
-    'ADMIN_SISTEMA'
-]);
+$currentUser = requireRole(['ADMIN_SISTEMA']);
 
-/*
-|--------------------------------------------------------------------------
-| 2. Verificar método HTTP
-|--------------------------------------------------------------------------
-*/
 if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
-    jsonResponse(
-        405,
-        [
-            'ok' => false,
-            'message' => 'Método no permitido'
-        ]
-    );
+    jsonResponse(405, [
+        'ok' => false,
+        'message' => 'Método no permitido'
+    ]);
 }
 
-/*
-|--------------------------------------------------------------------------
-| 3. Obtener y validar ID
-|--------------------------------------------------------------------------
-| Ejemplo:
-|
-| PUT /api/usuarios/update.php?id=5
-*/
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id || $id <= 0) {
-    jsonResponse(
-        400,
-        [
-            'ok' => false,
-            'message' => 'ID de usuario no válido'
-        ]
-    );
+    jsonResponse(400, [
+        'ok' => false,
+        'message' => 'ID de usuario no válido'
+    ]);
 }
 
-/*
-|--------------------------------------------------------------------------
-| 4. Leer JSON recibido
-|--------------------------------------------------------------------------
-*/
 $data = readJson();
 
-/*
-|--------------------------------------------------------------------------
-| 5. Recuperar campos
-|--------------------------------------------------------------------------
-*/
 $usuario = trim((string)($data['usuario'] ?? ''));
 $nombre = trim((string)($data['nombre'] ?? ''));
 $email = trim((string)($data['email'] ?? ''));
@@ -69,22 +32,12 @@ $password = (string)($data['password'] ?? '');
 $rol = (string)($data['rol'] ?? '');
 $activo = (int)($data['activo'] ?? 1);
 
-/*
-|--------------------------------------------------------------------------
-| 6. Roles permitidos
-|--------------------------------------------------------------------------
-*/
 $rolesValidos = [
     'ADMIN_SISTEMA',
     'ADMIN_SERVICIOS',
     'CLIENTE'
 ];
 
-/*
-|--------------------------------------------------------------------------
-| 7. Validar información
-|--------------------------------------------------------------------------
-*/
 $errors = [];
 if ($usuario === '') {
     $errors['usuario'] = 'El usuario es obligatorio';
@@ -110,65 +63,32 @@ if (!in_array($activo, [0, 1], true)) {
     $errors['activo'] = 'El estado debe ser activo o inactivo';
 }
 
-/*
-|--------------------------------------------------------------------------
-| La contraseña es opcional al editar.
-|--------------------------------------------------------------------------
-|
-| Si viene vacía:
-| conservar contraseña existente.
-|
-| Si contiene información:
-| validar y generar un nuevo hash.
-*/
+// La contraseña solo se actualiza si se envía un valor nuevo
 if ($password !== '' && strlen($password) < 8) {
     $errors['password'] = 'La contraseña debe contener al menos 8 caracteres';
 }
 
 if (!empty($errors)) {
-    jsonResponse(
-        422,
-        [
-            'ok' => false,
-            'message' => 'Existen datos incorrectos',
-            'errors' => $errors
-        ]
-    );
+    jsonResponse(422, [
+        'ok' => false,
+        'message' => 'Existen datos incorrectos',
+        'errors' => $errors
+    ]);
 }
 
-/*
-|--------------------------------------------------------------------------
-| 8. Trabajar con la base de datos
-|--------------------------------------------------------------------------
-*/
 try {
     $pdo = getPDO();
 
-    /*
-    |--------------------------------------------------------------------------
-    | 9. Comprobar que el usuario existe
-    |--------------------------------------------------------------------------
-    */
     $stmtActual = $pdo->prepare('SELECT id, usuario, nombre, email, rol, activo, password_hash FROM usuarios WHERE id = :id LIMIT 1');
     $stmtActual->execute([':id' => $id]);
     $usuarioActual = $stmtActual->fetch();
     if (!$usuarioActual) {
-        jsonResponse(
-            404,
-            [
-                'ok' => false,
-                'message' => 'El usuario no existe'
-            ]
-        );
+        jsonResponse(404, [
+            'ok' => false,
+            'message' => 'El usuario no existe'
+        ]);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | 10. Comprobar usuario o email duplicado
-    |--------------------------------------------------------------------------
-    |
-    | Debemos excluir al usuario que estamos editando.
-    */
     $stmtDuplicado = $pdo->prepare('SELECT id FROM usuarios WHERE (usuario = :usuario OR email = :email) AND id <> :id LIMIT 1');
     $stmtDuplicado->execute([
         ':usuario' => $usuario,
@@ -176,43 +96,19 @@ try {
         ':id' => $id
     ]);
     if ($stmtDuplicado->fetch()) {
-        jsonResponse(
-            409,
-            [
-                'ok' => false,
-                'message' => 'El usuario o correo electrónico ya se encuentra registrado'
-            ]
-        );
+        jsonResponse(409, [
+            'ok' => false,
+            'message' => 'El usuario o correo electrónico ya se encuentra registrado'
+        ]);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | 11. Evitar que el administrador se inactive a sí mismo
-    |--------------------------------------------------------------------------
-    */
     if ((int)$currentUser['id'] === (int)$id && $activo === 0) {
-        jsonResponse(
-            409,
-            [
-                'ok' => false,
-                'message' => 'No puede inactivar su propia cuenta'
-            ]
-        );
+        jsonResponse(409, [
+            'ok' => false,
+            'message' => 'No puede inactivar su propia cuenta'
+        ]);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | 12. Actualizar usuario
-    |--------------------------------------------------------------------------
-    |
-    | Existen dos posibilidades:
-    |
-    | A) password vacío
-    | → no modificar password_hash.
-    |
-    | B) password tiene valor
-    | → generar nuevo hash.
-    */
     if ($password !== '') {
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $pdo->prepare('UPDATE usuarios SET
@@ -250,34 +146,18 @@ try {
         ]);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | 13. Recuperar usuario actualizado
-    |--------------------------------------------------------------------------
-    */
     $stmtResultado = $pdo->prepare('SELECT id, usuario, nombre, email, rol, activo, created_at, updated_at FROM usuarios WHERE id = :id LIMIT 1');
     $stmtResultado->execute([':id' => $id]);
     $usuarioActualizado = $stmtResultado->fetch();
 
-    /*
-    |--------------------------------------------------------------------------
-    | 14. Respuesta JSON
-    |--------------------------------------------------------------------------
-    */
-    jsonResponse(
-        200,
-        [
-            'ok' => true,
-            'message' => 'Usuario actualizado correctamente',
-            'data' => $usuarioActualizado
-        ]
-    );
+    jsonResponse(200, [
+        'ok' => true,
+        'message' => 'Usuario actualizado correctamente',
+        'data' => $usuarioActualizado
+    ]);
 } catch (PDOException $e) {
-    jsonResponse(
-        500,
-        [
-            'ok' => false,
-            'message' => 'Error interno al actualizar el usuario'
-        ]
-    );
+    jsonResponse(500, [
+        'ok' => false,
+        'message' => 'Error interno al actualizar el usuario'
+    ]);
 }

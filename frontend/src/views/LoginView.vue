@@ -29,9 +29,9 @@ async function iniciarSesion(credentials) {
 <template>
   <main class="login-page">
     <section class="login-presentation">
-      <span class="presentation-tag">DAW 2026</span>
-      <h2>Portal Administrativo y de Servicios</h2>
-      <p>Gestión integral de usuarios, roles, catálogo de servicios y reportes dinámicos.</p>
+      <span class="presentation-tag">Autemia</span>
+      <h2>Portal de Servicios</h2>
+      <p>Consulta el catálogo, gestiona solicitudes de atención y revisa el seguimiento de cada servicio.</p>
     </section>
     <section class="login-container">
       <LoginForm :loading="loading" :error="error" @submit="iniciarSesion" />

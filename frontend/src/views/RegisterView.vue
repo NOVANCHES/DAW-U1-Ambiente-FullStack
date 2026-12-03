@@ -59,9 +59,9 @@ async function registrarse() {
 <template>
   <main class="login-page">
     <section class="login-presentation">
-      <span class="presentation-tag">DAW 2026</span>
-      <h2>Registro de Nuevo Cliente</h2>
-      <p>Crea tu cuenta para consultar el catálogo de servicios, registrar solicitudes en línea y dar seguimiento a su estado en tiempo real.</p>
+      <span class="presentation-tag">Autemia</span>
+      <h2>Registro de Clientes</h2>
+      <p>Crea tu cuenta para explorar el catálogo de servicios, enviar solicitudes y dar seguimiento a tu atención.</p>
     </section>
 
     <section class="login-container">

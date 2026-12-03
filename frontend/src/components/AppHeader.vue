@@ -14,10 +14,10 @@ async function cerrarSesion() {
 <template>
   <header class="app-header">
     <div class="header-brand">
-      <div class="brand-badge">DAW</div>
+      <div class="brand-badge">AT</div>
       <div>
-        <strong>Plataforma Web</strong>
-        <small>Arquitectura Full Stack</small>
+        <strong>Autemia</strong>
+        <small>Servicios y Solicitudes</small>
       </div>
     </div>
 

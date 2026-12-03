@@ -1,4 +1,4 @@
--- Script de corrección de codificación UTF-8 para Práctica 4 y 5
+-- Ajuste de codificación UTF-8 en datos iniciales
 SET NAMES utf8mb4;
 SET CHARACTER SET utf8mb4;
 
@@ -29,10 +29,10 @@ UPDATE servicios SET
 WHERE id = 5;
 
 -- 2. Corrección de usuarios
-UPDATE usuarios SET nombre = 'Administrador Demo' WHERE id = 1;
+UPDATE usuarios SET nombre = 'Administrador General' WHERE id = 1;
 UPDATE usuarios SET nombre = 'Admin de Servicios' WHERE id = 2;
 UPDATE usuarios SET nombre = 'Juan Pérez' WHERE id = 3;
-UPDATE usuarios SET nombre = 'Inactivo Demo' WHERE id = 4;
+UPDATE usuarios SET nombre = 'Usuario Inactivo' WHERE id = 4;
 UPDATE usuarios SET nombre = 'Usuario de Prueba' WHERE id = 5;
 
 -- 3. Corrección de solicitudes de servicio

@@ -1,8 +1,8 @@
 <template>
   <section class="home">
     <h2>Inicio</h2>
-    <p>Bienvenido a la aplicación web desarrollada con Vue.</p>
-    <p>Desde esta plataforma puedes consultar los servicios disponibles y visualizar su información.</p>
+    <p>Plataforma de Autemia para la consulta y solicitud de servicios.</p>
+    <p>Desde aquí puedes revisar los servicios disponibles, precios y duración estimada.</p>
     <RouterLink to="/servicios" class="button">Ver servicios</RouterLink>
   </section>
 </template>

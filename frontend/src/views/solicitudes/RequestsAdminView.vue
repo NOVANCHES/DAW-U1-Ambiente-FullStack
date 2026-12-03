@@ -161,7 +161,7 @@ onMounted(() => {
 
         <template #actions="{ row }">
           <div class="row-actions">
-            <!-- Acciones según estado (Etapas 25 y 26) -->
+            <!-- Acciones disponibles según el estado actual -->
             <template v-if="row.estado === 'SOLICITADA'">
               <button
                 type="button"
