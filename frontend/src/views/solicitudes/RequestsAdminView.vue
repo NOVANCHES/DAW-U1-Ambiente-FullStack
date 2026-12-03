@@ -23,11 +23,14 @@ const mensajeExito = ref('')
 const modalAccion = ref(false)
 const tipoAccion = ref('')
 const solicitudSeleccionada = ref(null)
+const errorAccion = ref('')
+const procesandoAccion = ref(false)
 
 // Modal de Historial / Timeline
 const modalHistorial = ref(false)
 const historialActual = ref([])
 const cargandoHistorial = ref(false)
+const errorHistorial = ref('')
 
 const columns = [
   { key: 'id', label: 'Folio' },
@@ -68,10 +71,13 @@ async function cargarSolicitudes() {
 function abrirAccion(tipo, row) {
   tipoAccion.value = tipo
   solicitudSeleccionada.value = row
+  errorAccion.value = ''
   modalAccion.value = true
 }
 
 async function procesarAccion(payload) {
+  procesandoAccion.value = true
+  errorAccion.value = ''
   try {
     const { type, id, observaciones, fecha_programada } = payload
     if (type === 'AUTHORIZE') {
@@ -100,7 +106,9 @@ async function procesarAccion(payload) {
       mensajeExito.value = ''
     }, 4000)
   } catch (e) {
-    error.value = e.message || 'Error al procesar la acción'
+    errorAccion.value = e.message || 'Error al procesar la acción'
+  } finally {
+    procesandoAccion.value = false
   }
 }
 
@@ -108,11 +116,12 @@ async function verHistorial(row) {
   solicitudSeleccionada.value = row
   modalHistorial.value = true
   cargandoHistorial.value = true
+  errorHistorial.value = ''
   historialActual.value = []
   try {
     historialActual.value = await obtenerHistorial(row.id)
   } catch (e) {
-    error.value = e.message || 'Error al cargar el historial'
+    errorHistorial.value = e.message || 'Error al cargar el historial'
   } finally {
     cargandoHistorial.value = false
   }
@@ -124,7 +133,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="admin-solicitudes-view">
+  <section class="admin-page admin-solicitudes-view">
     <header class="page-header">
       <div>
         <span class="page-tag">Administración</span>
@@ -241,6 +250,8 @@ onMounted(() => {
       v-if="modalAccion"
       :type="tipoAccion"
       :request="solicitudSeleccionada"
+      :external-error="errorAccion"
+      :submitting="procesandoAccion"
       @confirm="procesarAccion"
       @cancel="modalAccion = false"
     />
@@ -254,6 +265,9 @@ onMounted(() => {
         </header>
 
         <p v-if="cargandoHistorial">Cargando línea de tiempo...</p>
+        <div v-else-if="errorHistorial" class="form-message error" role="alert">
+          {{ errorHistorial }}
+        </div>
         <div v-else-if="historialActual.length === 0" class="empty-state">
           No hay registros de historial para esta solicitud.
         </div>

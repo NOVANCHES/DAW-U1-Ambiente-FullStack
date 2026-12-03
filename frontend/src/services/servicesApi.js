@@ -1,7 +1,12 @@
 import { apiFetch } from './http'
 
-export async function listarServicios() {
-  const response = await apiFetch('/api/servicios/')
+export async function listarServicios(params = {}) {
+  const query = new URLSearchParams()
+  if (params.activo !== undefined && params.activo !== null && params.activo !== '') {
+    query.set('activo', String(params.activo))
+  }
+  const suffix = query.toString() ? `?${query.toString()}` : ''
+  const response = await apiFetch(`/api/servicios/${suffix}`)
   return response.data
 }
 

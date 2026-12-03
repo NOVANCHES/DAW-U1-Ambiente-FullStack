@@ -9,6 +9,14 @@ const props = defineProps({
   request: {
     type: Object,
     required: true
+  },
+  externalError: {
+    type: String,
+    default: ''
+  },
+  submitting: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -72,8 +80,8 @@ function submitAction() {
         <button type="button" class="btn-close" aria-label="Cerrar" @click="emit('cancel')">&times;</button>
       </header>
 
-      <div v-if="error" class="form-message error" role="alert">
-        {{ error }}
+      <div v-if="error || externalError" class="form-message error" role="alert">
+        {{ error || externalError }}
       </div>
 
       <div class="solicitud-resumen" style="margin-bottom: 1rem; background: var(--bg-alt, #f8fafc); padding: 0.8rem; border-radius: 6px;">
@@ -103,11 +111,11 @@ function submitAction() {
         </label>
 
         <div class="modal-actions">
-          <button type="button" class="btn btn-outline" @click="emit('cancel')">
+          <button type="button" class="btn btn-outline" :disabled="submitting" @click="emit('cancel')">
             Cancelar
           </button>
-          <button type="submit" class="btn" :class="currentConfig.btnClass || 'btn-primary'">
-            {{ currentConfig.button }}
+          <button type="submit" class="btn" :class="currentConfig.btnClass || 'btn-primary'" :disabled="submitting">
+            {{ submitting ? 'Procesando...' : currentConfig.button }}
           </button>
         </div>
       </form>

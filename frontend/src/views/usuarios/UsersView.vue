@@ -12,6 +12,7 @@ const usuarios = ref([])
 const modal = ref(false)
 const editando = ref(null)
 const error = ref('')
+const errorBanner = ref('')
 const form = reactive({
   usuario: '',
   nombre: '',
@@ -60,10 +61,11 @@ const columns = [
 ]
 
 async function cargar() {
+  errorBanner.value = ''
   try {
     usuarios.value = await listarUsuarios()
   } catch (e) {
-    error.value = e.message
+    errorBanner.value = e.message || 'Error al cargar los usuarios'
   }
 }
 
@@ -111,12 +113,13 @@ async function guardar() {
 }
 
 async function cambiarEstado(usuario) {
+  errorBanner.value = ''
   try {
     const nuevoEstado = Number(usuario.activo) === 1 ? 0 : 1
     await cambiarEstadoUsuario(usuario.id, nuevoEstado)
     await cargar()
   } catch (e) {
-    alert(e.message)
+    errorBanner.value = e.message || 'No se pudo cambiar el estado del usuario'
   }
 }
 
@@ -135,6 +138,10 @@ onMounted(cargar)
         + Nuevo usuario
       </button>
     </header>
+
+    <div v-if="errorBanner" class="form-message error" role="alert">
+      {{ errorBanner }}
+    </div>
 
     <DataGrid
       :rows="usuarios"

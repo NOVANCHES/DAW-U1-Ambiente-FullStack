@@ -10,7 +10,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['request'])
+const emit = defineEmits(['request', 'consult'])
 </script>
 
 <template>
@@ -40,6 +40,7 @@ const emit = defineEmits(['request'])
         class="btn btn-outline btn-block"
         type="button"
         :aria-label="`Consultar ${servicio.nombre}`"
+        @click="emit('consult', servicio)"
       >
         Consultar
       </button>
