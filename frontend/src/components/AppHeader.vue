@@ -14,7 +14,11 @@ async function cerrarSesion() {
 <template>
   <header class="app-header">
     <div class="header-brand">
-      <div class="brand-badge">AT</div>
+      <img
+        class="brand-logo"
+        src="../assets/autemia-logo.png"
+        alt="Logo de Autemia"
+      />
       <div>
         <strong>Autemia</strong>
         <small>Servicios y Solicitudes</small>

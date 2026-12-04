@@ -175,24 +175,24 @@ onMounted(() => {
         <div v-else-if="historialActual.length === 0" class="empty-state">
           No hay registros de historial para esta solicitud.
         </div>
-        <div v-else class="timeline-container" style="margin-top: 1.5rem;">
+        <div v-else class="timeline-container">
           <div
             v-for="item in historialActual"
             :key="item.id"
             class="timeline-item"
           >
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+            <div class="timeline-item-header">
               <RequestStatusBadge :status="item.estado_nuevo" />
-              <small style="color: var(--muted);">{{ new Date(item.fecha).toLocaleString('es-MX') }}</small>
+              <small class="text-secondary">{{ new Date(item.fecha).toLocaleString('es-MX') }}</small>
             </div>
-            <p style="margin: 0.35rem 0 0.15rem 0; font-size: 0.95rem;">
+            <p class="timeline-item-comment">
               {{ item.comentario || 'Actualización de estado en el sistema.' }}
             </p>
-            <small style="color: var(--muted); font-size: 0.82rem;">Registrado por: {{ item.usuario }}</small>
+            <small class="text-meta">Registrado por: {{ item.usuario }}</small>
           </div>
         </div>
 
-        <div class="modal-actions" style="margin-top: 1.5rem;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-outline" @click="modalHistorial = false">
             Cerrar
           </button>

@@ -84,7 +84,7 @@ function submitAction() {
         {{ error || externalError }}
       </div>
 
-      <div class="solicitud-resumen" style="margin-bottom: 1rem; background: var(--bg-alt, #f8fafc); padding: 0.8rem; border-radius: 6px;">
+      <div class="solicitud-resumen">
         <p><strong>Folio:</strong> #{{ request.id }}</p>
         <p><strong>Servicio:</strong> {{ request.servicio }}</p>
         <p v-if="request.cliente"><strong>Cliente:</strong> {{ request.cliente }}</p>

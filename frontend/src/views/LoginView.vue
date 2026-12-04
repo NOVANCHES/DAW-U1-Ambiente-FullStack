@@ -29,7 +29,15 @@ async function iniciarSesion(credentials) {
 <template>
   <main class="login-page">
     <section class="login-presentation">
-      <span class="presentation-tag">Autemia</span>
+      <span class="presentation-tag">
+        <img
+          class="presentation-tag-logo"
+          src="../assets/autemia-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
+        Autemia
+      </span>
       <h2>Portal de Servicios</h2>
       <p>Consulta el catálogo, gestiona solicitudes de atención y revisa el seguimiento de cada servicio.</p>
     </section>

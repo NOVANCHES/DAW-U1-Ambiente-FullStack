@@ -140,10 +140,10 @@ onMounted(async () => {
           {{ errorModal }}
         </div>
 
-        <div v-if="servicioSeleccionado" class="solicitud-resumen" style="margin-bottom: 1.25rem;">
+        <div v-if="servicioSeleccionado" class="solicitud-resumen">
           <p><strong>Servicio:</strong> {{ servicioSeleccionado.nombre }}</p>
           <p><strong>Precio a contratar:</strong> ${{ Number(servicioSeleccionado.precio).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }} MXN</p>
-          <p style="color: var(--muted); font-size: 0.9rem;">{{ servicioSeleccionado.descripcion }}</p>
+          <p class="text-secondary">{{ servicioSeleccionado.descripcion }}</p>
         </div>
 
         <form @submit.prevent="confirmarSolicitud" class="crud-form">

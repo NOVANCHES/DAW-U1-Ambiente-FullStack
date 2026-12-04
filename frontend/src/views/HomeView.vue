@@ -8,14 +8,32 @@
 </template>
 
 <style scoped>
-.home { padding: 2rem 0; }
-.home h2 { margin-bottom: 1rem; }
-.home p { margin-bottom: 1rem; }
+.home {
+  padding: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+.home h2 {
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+.home p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
 .button {
   display: inline-block;
   padding: 0.75rem 1.25rem;
   text-decoration: none;
-  border: 1px solid #333;
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+  border: 1px solid var(--brand-primary);
   border-radius: 0.5rem;
+  font-weight: 600;
+}
+.button:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 </style>
