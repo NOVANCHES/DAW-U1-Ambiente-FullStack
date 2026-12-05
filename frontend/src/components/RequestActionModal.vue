@@ -26,10 +26,22 @@ const options = {
   AUTHORIZE: { title: 'Autorizar solicitud', button: 'Autorizar', btnClass: 'btn-success' },
   REJECT: { title: 'Rechazar solicitud', button: 'Rechazar', comment: true, commentRequired: true, btnClass: 'btn-danger' },
   SCHEDULE: { title: 'Programar servicio', button: 'Programar', date: true, comment: true, btnClass: 'btn-primary' },
-  START: { title: 'Iniciar servicio', button: 'Iniciar', btnClass: 'btn-info' },
+  START: { title: 'Iniciar atención', button: 'Iniciar Atención', btnClass: 'btn-info' },
   COMPLETE: { title: 'Completar servicio', button: 'Completar', comment: true, btnClass: 'btn-success' },
   CANCEL: { title: 'Cancelar solicitud', button: 'Cancelar', comment: true, btnClass: 'btn-danger' }
 }
+
+const statusLabels = {
+  SOLICITADA: 'Solicitada',
+  AUTORIZADA: 'Autorizada',
+  RECHAZADA: 'Rechazada',
+  PROGRAMADA: 'Programada',
+  EN_PROCESO: 'En proceso',
+  COMPLETADA: 'Completada',
+  CANCELADA: 'Cancelada'
+}
+
+const formattedStatus = computed(() => statusLabels[props.request?.estado] || props.request?.estado)
 
 const currentConfig = computed(() => options[props.type] || { title: 'Acción', button: 'Confirmar' })
 
@@ -74,7 +86,7 @@ function submitAction() {
 
 <template>
   <div class="modal-backdrop" @click.self="emit('cancel')">
-    <div class="modal-card">
+    <div class="modal-card" role="dialog" aria-modal="true">
       <header class="modal-header">
         <h2>{{ currentConfig.title }}</h2>
         <button type="button" class="btn-close" aria-label="Cerrar" @click="emit('cancel')">&times;</button>
@@ -88,7 +100,7 @@ function submitAction() {
         <p><strong>Folio:</strong> #{{ request.id }}</p>
         <p><strong>Servicio:</strong> {{ request.servicio }}</p>
         <p v-if="request.cliente"><strong>Cliente:</strong> {{ request.cliente }}</p>
-        <p><strong>Estado Actual:</strong> {{ request.estado }}</p>
+        <p><strong>Estado actual:</strong> {{ formattedStatus }}</p>
       </div>
 
       <form @submit.prevent="submitAction" class="crud-form">

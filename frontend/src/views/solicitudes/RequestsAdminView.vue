@@ -88,13 +88,14 @@ async function procesarAccion(payload) {
       mensajeExito.value = `Solicitud #${id} rechazada.`
     } else if (type === 'SCHEDULE') {
       await programarSolicitud(id, { fecha_programada, observaciones })
-      mensajeExito.value = `Solicitud #${id} programada para ${fecha_programada}.`
+      const fechaFormateada = new Date(fecha_programada).toLocaleString('es-MX').replace(/\.$/, '')
+      mensajeExito.value = `Solicitud #${id} programada para ${fechaFormateada}.`
     } else if (type === 'START') {
       await iniciarSolicitud(id)
-      mensajeExito.value = `Servicio #${id} marcado como EN PROCESO.`
+      mensajeExito.value = `Servicio #${id} marcado como en proceso.`
     } else if (type === 'COMPLETE') {
       await completarSolicitud(id, observaciones)
-      mensajeExito.value = `Servicio #${id} COMPLETADO con éxito.`
+      mensajeExito.value = `Servicio #${id} completado con éxito.`
     } else if (type === 'CANCEL') {
       await cancelarSolicitud(id, observaciones)
       mensajeExito.value = `Solicitud #${id} cancelada.`
@@ -258,7 +259,7 @@ onMounted(() => {
 
     <!-- Modal de Historial / Timeline -->
     <div v-if="modalHistorial" class="modal-backdrop" @click.self="modalHistorial = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>Trazabilidad de la Solicitud #{{ solicitudSeleccionada?.id }}</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalHistorial = false">&times;</button>

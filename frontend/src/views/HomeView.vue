@@ -13,6 +13,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 1rem;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 .home h2 {
   margin-bottom: 1rem;

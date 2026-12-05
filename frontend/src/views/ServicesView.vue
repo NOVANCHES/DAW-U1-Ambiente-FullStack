@@ -130,7 +130,7 @@ onMounted(async () => {
 
     <!-- Modal de confirmación de solicitud -->
     <div v-if="modalSolicitud" class="modal-backdrop" @click.self="modalSolicitud = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>Solicitar Servicio</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalSolicitud = false">&times;</button>
@@ -170,7 +170,7 @@ onMounted(async () => {
 
     <!-- Modal de detalle de servicio (para consulta administrativa) -->
     <div v-if="modalDetalle" class="modal-backdrop" @click.self="modalDetalle = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>{{ servicioSeleccionado?.nombre }}</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalDetalle = false">&times;</button>

@@ -162,7 +162,7 @@ onMounted(() => {
 
     <!-- Modal de Historial / Timeline -->
     <div v-if="modalHistorial" class="modal-backdrop" @click.self="modalHistorial = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>Historial de la Solicitud #{{ solicitudSeleccionada?.id }}</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalHistorial = false">&times;</button>
@@ -202,7 +202,7 @@ onMounted(() => {
 
     <!-- Modal de Confirmación de Cancelación -->
     <div v-if="modalCancelar" class="modal-backdrop" @click.self="modalCancelar = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>Cancelar Solicitud #{{ solicitudSeleccionada?.id }}</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalCancelar = false">&times;</button>

@@ -161,11 +161,14 @@ onMounted(cargar)
       </template>
     </DataGrid>
 
-    <div v-if="modal" class="modal-backdrop">
-      <div class="modal-card">
-        <h2>
-          {{ editando ? 'Editar servicio' : 'Nuevo servicio' }}
-        </h2>
+    <div v-if="modal" class="modal-backdrop" @click.self="modal = false">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <header class="modal-header">
+          <h2>
+            {{ editando ? 'Editar servicio' : 'Nuevo servicio' }}
+          </h2>
+          <button type="button" class="btn-close" aria-label="Cerrar" @click="modal = false">&times;</button>
+        </header>
         <form class="crud-form" @submit.prevent="guardar">
           <label class="full-width">
             Nombre del servicio
@@ -205,7 +208,7 @@ onMounted(cargar)
             {{ error }}
           </p>
           <div class="modal-actions">
-            <button type="button" @click="modal = false">
+            <button type="button" class="btn btn-outline" @click="modal = false">
               Cancelar
             </button>
             <button class="btn btn-primary" type="submit">

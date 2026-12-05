@@ -73,6 +73,16 @@ async function registrarse() {
     </section>
 
     <section class="login-container">
+      <video
+        class="login-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source src="../assets/login-bg.mp4" type="video/mp4" />
+      </video>
       <form class="login-card" @submit.prevent="registrarse">
         <div class="form-header">
           <h2>Crear Cuenta</h2>

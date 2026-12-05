@@ -42,6 +42,16 @@ async function iniciarSesion(credentials) {
       <p>Consulta el catálogo, gestiona solicitudes de atención y revisa el seguimiento de cada servicio.</p>
     </section>
     <section class="login-container">
+      <video
+        class="login-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source src="../assets/login-bg.mp4" type="video/mp4" />
+      </video>
       <LoginForm :loading="loading" :error="error" @submit="iniciarSesion" />
     </section>
   </main>
