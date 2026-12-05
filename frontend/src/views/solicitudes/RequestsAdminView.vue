@@ -88,13 +88,14 @@ async function procesarAccion(payload) {
       mensajeExito.value = `Solicitud #${id} rechazada.`
     } else if (type === 'SCHEDULE') {
       await programarSolicitud(id, { fecha_programada, observaciones })
-      mensajeExito.value = `Solicitud #${id} programada para ${fecha_programada}.`
+      const fechaFormateada = new Date(fecha_programada).toLocaleString('es-MX').replace(/\.$/, '')
+      mensajeExito.value = `Solicitud #${id} programada para ${fechaFormateada}.`
     } else if (type === 'START') {
       await iniciarSolicitud(id)
-      mensajeExito.value = `Servicio #${id} marcado como EN PROCESO.`
+      mensajeExito.value = `Servicio #${id} marcado como en proceso.`
     } else if (type === 'COMPLETE') {
       await completarSolicitud(id, observaciones)
-      mensajeExito.value = `Servicio #${id} COMPLETADO con éxito.`
+      mensajeExito.value = `Servicio #${id} completado con éxito.`
     } else if (type === 'CANCEL') {
       await cancelarSolicitud(id, observaciones)
       mensajeExito.value = `Solicitud #${id} cancelada.`
@@ -258,7 +259,7 @@ onMounted(() => {
 
     <!-- Modal de Historial / Timeline -->
     <div v-if="modalHistorial" class="modal-backdrop" @click.self="modalHistorial = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true">
         <header class="modal-header">
           <h2>Trazabilidad de la Solicitud #{{ solicitudSeleccionada?.id }}</h2>
           <button type="button" class="btn-close" aria-label="Cerrar" @click="modalHistorial = false">&times;</button>
@@ -271,24 +272,24 @@ onMounted(() => {
         <div v-else-if="historialActual.length === 0" class="empty-state">
           No hay registros de historial para esta solicitud.
         </div>
-        <div v-else class="timeline-container" style="margin-top: 1.5rem;">
+        <div v-else class="timeline-container">
           <div
             v-for="item in historialActual"
             :key="item.id"
             class="timeline-item"
           >
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+            <div class="timeline-item-header">
               <RequestStatusBadge :status="item.estado_nuevo" />
-              <small style="color: var(--muted);">{{ new Date(item.fecha).toLocaleString('es-MX') }}</small>
+              <small class="text-secondary">{{ new Date(item.fecha).toLocaleString('es-MX') }}</small>
             </div>
-            <p style="margin: 0.35rem 0 0.15rem 0; font-size: 0.95rem;">
+            <p class="timeline-item-comment">
               {{ item.comentario || 'Transición de estado registrada.' }}
             </p>
-            <small style="color: var(--muted); font-size: 0.82rem;">Registrado por: <strong>{{ item.usuario }}</strong></small>
+            <small class="text-meta">Registrado por: <strong>{{ item.usuario }}</strong></small>
           </div>
         </div>
 
-        <div class="modal-actions" style="margin-top: 1.5rem;">
+        <div class="modal-actions">
           <button type="button" class="btn btn-outline" @click="modalHistorial = false">
             Cerrar
           </button>

@@ -59,12 +59,30 @@ async function registrarse() {
 <template>
   <main class="login-page">
     <section class="login-presentation">
-      <span class="presentation-tag">Autemia</span>
+      <span class="presentation-tag">
+        <img
+          class="presentation-tag-logo"
+          src="../assets/autemia-logo.png"
+          alt=""
+          aria-hidden="true"
+        />
+        Autemia
+      </span>
       <h2>Registro de Clientes</h2>
       <p>Crea tu cuenta para explorar el catálogo de servicios, enviar solicitudes y dar seguimiento a tu atención.</p>
     </section>
 
     <section class="login-container">
+      <video
+        class="login-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source src="../assets/login-bg.mp4" type="video/mp4" />
+      </video>
       <form class="login-card" @submit.prevent="registrarse">
         <div class="form-header">
           <h2>Crear Cuenta</h2>
@@ -139,9 +157,9 @@ async function registrarse() {
           {{ loading ? 'Creando cuenta...' : 'Registrarse' }}
         </button>
 
-        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
-          <span style="color: var(--muted, #64748b);">¿Ya tienes una cuenta? </span>
-          <RouterLink to="/login" style="color: var(--primary, #2563eb); font-weight: 600; text-decoration: none;">
+        <div class="auth-footer">
+          <span>¿Ya tienes una cuenta? </span>
+          <RouterLink to="/login" class="auth-link">
             Inicia sesión aquí
           </RouterLink>
         </div>

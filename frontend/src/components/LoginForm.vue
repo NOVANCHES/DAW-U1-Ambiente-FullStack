@@ -73,9 +73,9 @@ function enviarFormulario() {
       {{ loading ? 'Iniciando...' : 'Entrar' }}
     </button>
 
-    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
-      <span style="color: var(--muted, #64748b);">¿No tienes una cuenta? </span>
-      <RouterLink to="/register" style="color: var(--primary, #2563eb); font-weight: 600; text-decoration: none;">
+    <div class="auth-footer">
+      <span>¿No tienes una cuenta? </span>
+      <RouterLink to="/register" class="auth-link">
         Regístrate aquí
       </RouterLink>
     </div>

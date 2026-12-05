@@ -4,7 +4,15 @@ import LoginForm from './LoginForm.vue'
 
 describe('LoginForm', () => {
   it('emite las credenciales capturadas', async () => {
-    const wrapper = mount(LoginForm)
+    const wrapper = mount(LoginForm, {
+      global: {
+        stubs: {
+          RouterLink: {
+            template: '<a><slot /></a>'
+          }
+        }
+      }
+    })
     await wrapper.get('#usuario').setValue('admin')
     await wrapper.get('#contrasena').setValue('123456')
     await wrapper.get('form').trigger('submit')
